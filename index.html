@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Googleマップの店が停止されたら｜再審査を出す前の自己点検（無料）</title>
+<meta name="description" content="Googleビジネスプロフィールが停止された店主向け。1回きりの再審査を送る前に、店の名前・住所・カテゴリ・証拠書類を自分で点検する無料のチェック表。登録不要。">
+<style>
+:root{--paper:#f7f4ec;--card:#fff;--line:#e3ddd0;--ink:#23272e;--sub:#5d6470;--acc:#34495e;--amber:#9a5b13;--amberbg:#fbf1e2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;font-size:17px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:23px;line-height:1.5;margin:4px 0 12px}
+.band{background:var(--amberbg);border-left:5px solid var(--amber);color:#5a3507;padding:10px 14px;font-weight:700;border-radius:4px}
+.meta{color:var(--sub);font-size:14px;margin:10px 0 0}
+.prog{position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 0 8px;margin-top:10px;border-bottom:1px solid var(--line)}
+.prog b{color:var(--acc);font-size:19px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+h2{font-size:19px;margin:26px 0 8px;padding-left:10px;border-left:4px solid var(--acc)}
+.note{font-size:14px;color:var(--sub);margin:0 0 8px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:12px 12px 10px}
+.item p{margin:0 0 8px}
+.item small{display:block;color:var(--sub);font-size:14px;line-height:1.6;margin:-4px 0 8px}
+.btns{display:flex;gap:8px}
+.btns button{flex:1;min-height:48px;font:inherit;font-size:16px;border:1px solid var(--line);background:#fbfaf6;color:var(--ink);border-radius:6px;cursor:pointer}
+.btns button[aria-pressed=true].ok{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.btns button[aria-pressed=true].na{background:#e9e5da;border-color:#cfc8b8;font-weight:700}
+.item.done{border-color:#c9d2dc}
+.result{background:var(--card);border:2px solid var(--acc);border-radius:8px;padding:14px;margin-top:28px}
+.result h2{margin-top:0;border:0;padding:0}
+.result ol{padding-left:22px;margin:6px 0}
+.result li{margin:4px 0}
+a{color:var(--acc)}
+.src{font-size:14px;color:var(--sub);margin-top:28px}
+.src li{margin:4px 0;word-break:break-all}
+.go{display:block;text-align:center;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:12px;border-radius:6px}
+.reset{margin-top:12px;font:inherit;font-size:14px;background:none;border:1px solid var(--line);border-radius:6px;padding:6px 12px;color:var(--sub);cursor:pointer}
+footer{font-size:13px;color:var(--sub);margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Googleマップの店が停止されたら<br>再審査を出す前の自己点検</h1>
+<div class="band">再審査は1回だけです。直す所を全部直してから出します。</div>
+<p class="meta">Google の公式ヘルプとガイドラインの要点を、送る前の点検表にしました（確認日 2026-12-18）。登録も送信もありません。チェックはこの端末の中だけに残ります。</p>
+
+<div class="prog" aria-live="polite">あと <b id="left">0</b> 個<div class="bar"><i id="barfill"></i></div></div>
+
+<div id="list"></div>
+
+<div class="result">
+<h2>送る前に直す所</h2>
+<div id="todo"></div>
+<p style="margin:14px 0 0"><a class="go" href="https://support.google.com/business/?p=manage_appeals" rel="noopener">公式の再審査ページを開く</a></p>
+<button class="reset" id="reset" type="button">チェックを全部消す</button>
+</div>
+
+<div class="src">
+<b>公式（原文）</b>
+<ul>
+<li>停止されたプロフィールの再審査：<a href="https://support.google.com/business/answer/4569145?hl=ja" rel="noopener">support.google.com/business/answer/4569145</a></li>
+<li>ビジネス情報のガイドライン：<a href="https://support.google.com/business/answer/3038177?hl=ja" rel="noopener">support.google.com/business/answer/3038177</a></li>
+<li>証拠の提出（60分以内）：<a href="https://support.google.com/business/answer/13597551?hl=ja" rel="noopener">support.google.com/business/answer/13597551</a></li>
+</ul>
+</div>
+<footer>Google とは関係のない個人の点検表です。通ることは約束できません。公式ヘルプを読んで作った資料で、内容は変わることがあります。送る前に必ず原文を確かめてください。</footer>
+</div>
+
+<script>
+const S=[
+["0. まず確かめる",null,[
+["止まっているのは「店の情報」だけで、Googleアカウント全体は使えている。","アカウントに制限がある時は、先にそちらを解決します→ <a href=\"https://myaccount.google.com/restrictions\" rel=\"noopener\">アカウントの制限を見る</a>",0],
+["今ある1つのプロフィールを直して出す（新しく作り直していない）。","作り直すと重複になり、かえって通りにくくなります。",0]]],
+["1. 店の名前（いちばん多い所）",null,[
+["名前は、看板・名刺・レシートに書いている名前そのままにした。","直し方：看板の文字だけを残し、足した言葉を消してから出します。",0],
+["「○○駅前」「○○店」などの言葉は、看板にある物だけにした。","看板に実際に地名を入れている店は、そのままで構いません（その時は「該当しない」）。",1],
+["名前から、キャッチコピー・営業時間・電話番号・URL・「格安」などを外した。","そうした言葉は説明文や営業時間の欄へ移します。",0]]],
+["2. 住所",null,[
+["住所は、実際に店があり人がいる場所にした（私書箱・郵便を受けるだけの住所ではない）。","直し方：実際の場所が無い仕事なら、住所を表示しない「出向く仕事」の形にします（下の3つ目）。",0],
+["コワーキングの場合、常設の看板があり、営業時間中に店の人が対応している。","コワーキングでなければ「該当しない」。",1],
+["出張・訪問・配達など出向く仕事で自宅が拠点なら、住所を非表示にし、サービス提供地域を設定した。","出向く仕事でなければ「該当しない」。",1],
+["お客さんが来る店なら、営業時間中に人がいる。","来店の無い仕事なら「該当しない」。",1]]],
+["3. カテゴリと説明",null,[
+["カテゴリは、本業を表す具体的な物を少しだけにした。","「地域名＋業種」のような言葉のカテゴリは外します。",0],
+["説明文は、店の説明だけにした（検索の言葉の詰め込み・割引の宣伝・リンクは消した）。",null,0]]],
+["4. 証拠の書類","書類は任意ですが、用意しておくと説明しやすくなります。",[
+["直した後のプロフィールと、事業名・住所が同じ書類を1つ以上そろえた。","例：開業届の控えなど事業登録の書類・営業許可証・納税証明書・店の名前の公共料金の請求書。",0],
+["書類の名前と看板の名前が違う時、両方がつながる書類（屋号の入った物）を探した。","名前が同じなら「該当しない」。",1]]],
+["5. 送る時",null,[
+["書類の画像を先に手元へそろえた（証拠のフォームは開いてから60分以内に送る）。",null,0],
+["プロフィールにつながっている Google アカウントでログインしている。",null,0],
+["結果のメールを待つ間、プロフィールを何度も直さないと決めた。",null,0]]]
+];
+const KEY="gbp-saishinsa-check-v1";
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const list=document.getElementById("list");const all=[];
+S.forEach((sec,si)=>{const h=document.createElement("h2");h.textContent=sec[0];list.appendChild(h);
+ if(sec[1]){const n=document.createElement("p");n.className="note";n.textContent=sec[1];list.appendChild(n)}
+ sec[2].forEach((it,ii)=>{const id=si+"-"+ii;all.push({id,text:it[0],sec:sec[0]});
+  const d=document.createElement("div");d.className="item";d.dataset.id=id;
+  const p=document.createElement("p");p.textContent=it[0];d.appendChild(p);
+  if(it[1]){const s=document.createElement("small");s.innerHTML=it[1];d.appendChild(s)}
+  const b=document.createElement("div");b.className="btns";
+  const mk=(cls,label,val)=>{const x=document.createElement("button");x.type="button";x.className=cls;x.textContent=label;
+   x.onclick=()=>{st[id]=(st[id]===val?undefined:val);save();draw()};x.dataset.v=val;b.appendChild(x)};
+  mk("ok","できている","ok");if(it[2])mk("na","該当しない","na");
+  d.appendChild(b);list.appendChild(d)})});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function draw(){let left=0;const todo=[];
+ document.querySelectorAll(".item").forEach(d=>{const v=st[d.dataset.id];
+  d.classList.toggle("done",!!v);d.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===v)))});
+ all.forEach(a=>{if(!st[a.id]){left++;todo.push(a)}});
+ document.getElementById("left").textContent=left;
+ document.getElementById("barfill").style.width=((all.length-left)/all.length*100)+"%";
+ const t=document.getElementById("todo");t.innerHTML="";
+ if(!todo.length){const p=document.createElement("p");p.textContent="送る準備はそろっています。通ることの約束ではありません。送る前に公式の原文をもう一度確かめてください。";t.appendChild(p)}
+ else{const p=document.createElement("p");p.textContent="まだ「できている」になっていない所です。ここを直してから出します。";t.appendChild(p);
+  const ol=document.createElement("ol");todo.forEach(a=>{const li=document.createElement("li");li.textContent=a.text;ol.appendChild(li)});t.appendChild(ol)}}
+document.getElementById("reset").onclick=()=>{st={};save();draw()};
+draw();
+</script>
+</body>
+</html>
