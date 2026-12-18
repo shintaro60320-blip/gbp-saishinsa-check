@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shintaro60320-blip.github.io/gbp-saishinsa-check/sitemap.xml
